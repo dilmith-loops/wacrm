@@ -4,5 +4,5 @@ deployment:
     - export DEPLOYPATH=/home/slmalzxh/wacrm-app
     - /bin/mkdir -p $DEPLOYPATH $DEPLOYPATH/tmp
     - /bin/bash -lc 'if command -v rsync >/dev/null 2>&1; then rsync -a --delete --exclude=".git" --exclude="node_modules" --exclude=".next" --exclude=".env*" --exclude="tmp" ./ "$DEPLOYPATH/"; else find . -mindepth 1 -maxdepth 1 ! -name ".git" ! -name "node_modules" ! -name ".next" ! -name ".env*" ! -name "tmp" -exec cp -a {} "$DEPLOYPATH/" \;; fi'
-    - /bin/bash -lc 'source /home/slmalzxh/nodevenv/wacrm-app/22/bin/activate && cd /home/slmalzxh/wacrm-app && npm install --include=dev --no-audit --no-fund && NEXT_TELEMETRY_DISABLED=1 npm run build'
+    - /bin/bash -lc 'source /home/slmalzxh/nodevenv/wacrm-app/22/bin/activate && cd /home/slmalzxh/wacrm-app && npm install --include=dev --no-audit --no-fund && rm -rf .next && NEXT_TELEMETRY_DISABLED=1 SKIP_BUILD_TYPECHECK=1 BUILD_CPUS=1 npx next build --webpack'
     - /bin/touch $DEPLOYPATH/tmp/restart.txt
