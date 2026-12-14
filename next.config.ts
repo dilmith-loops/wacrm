@@ -1,6 +1,12 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
-import { normalizeBasePath } from "./src/lib/base-path";
+
+function normalizeBasePath(raw: string | undefined): string {
+  if (!raw) return "";
+  const trimmed = raw.trim().replace(/\/+$/, "");
+  if (!trimmed || trimmed === "/") return "";
+  return trimmed.startsWith("/") ? trimmed : `/${trimmed}`;
+}
 
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
