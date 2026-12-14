@@ -1,0 +1,55 @@
+{
+  "sorted_middleware": [
+    "/icon/route"
+  ],
+  "middleware": {},
+  "instrumentation": null,
+  "functions": {
+    "/icon/route": {
+      "files": [
+        "server/middleware-build-manifest.js",
+        "server/interception-route-rewrite-manifest.js",
+        "required-server-files.js",
+        "server/server-reference-manifest.js",
+        "server/app/icon/route_client-reference-manifest.js",
+        "server/edge/chunks/_next-internal_server_app_icon_route_actions_0wqs5vsly6v4k.js",
+        "server/edge/chunks/[root-of-the-server]__0lvc0o7dy_3tf._.js",
+        "server/edge/chunks/_00xebfqcaflfz._.js",
+        "server/edge/chunks/[root-of-the-server]__0167nzzqnv55c._.js",
+        "server/edge/chunks/turbopack-node_modules_next_dist_esm_build_templates_edge-wrapper_0jupj8-b8687q.js"
+      ],
+      "name": "app/icon/route",
+      "page": "/icon/route",
+      "entrypoint": "server/edge/chunks/turbopack-node_modules_next_dist_esm_build_templates_edge-wrapper_0jupj8-b8687q.js",
+      "matchers": [
+        {
+          "regexp": "^/icon(?:/)?$",
+          "originalSource": "/icon"
+        }
+      ],
+      "wasm": [
+        {
+          "name": "wasm_10a187050363648b49a36c79d5266d2c",
+          "filePath": "server/edge/chunks/node_modules_next_dist_compiled_@vercel_og_yoga_0athij3ijk6je.wasm"
+        },
+        {
+          "name": "wasm_f44326dff3d0cd7f857642d1f1155024",
+          "filePath": "server/edge/chunks/node_modules_next_dist_compiled_@vercel_og_resvg_0athij3ijk6je.wasm"
+        }
+      ],
+      "assets": [
+        {
+          "name": "server/edge/assets/Geist-Regular.05-7db9wczy07.ttf",
+          "filePath": "server/edge/assets/Geist-Regular.05-7db9wczy07.ttf"
+        }
+      ],
+      "env": {
+        "__NEXT_BUILD_ID": "chvG2bAAYC6cQ9SUN44qY",
+        "NEXT_SERVER_ACTIONS_ENCRYPTION_KEY": "7/PrzvFkYt0A2wYL5c7mIxDFfgpvk+ZJqVd7WQeTBiA=",
+        "__NEXT_PREVIEW_MODE_ID": "952a2b185e19f630b6990180df03d5b0",
+        "__NEXT_PREVIEW_MODE_ENCRYPTION_KEY": "41abd034861bf40c67ffde3bf7b75af7a350ecd15f36c1b650f0fd6cd9454d07",
+        "__NEXT_PREVIEW_MODE_SIGNING_KEY": "a5c1032e34f819b291b213d58d3c453ceb50345a700f5b02410e3b27c773f614"
+      }
+    }
+  }
+}

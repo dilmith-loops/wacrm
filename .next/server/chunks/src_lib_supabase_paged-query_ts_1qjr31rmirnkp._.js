@@ -1,0 +1,3 @@
+module.exports=[139350,e=>{"use strict";async function t(e,r,n=1e3){let l=[];for(;l.length<r;){let t=Math.min(l.length+n,r)-1,{data:s,error:h}=await e(l.length,t);if(h)throw Error(h.message);if(!s||0===s.length)break;for(let e of s){if(l.length>=r)break;l.push(e)}}return l}e.s(["f",0,function(e,t=100){if(t<1)throw RangeError("chunk size must be at least 1");let r=[];for(let n=0;n<e.length;n+=t)r.push(e.slice(n,n+t));return r},"I",0,t])}];
+
+//# sourceMappingURL=src_lib_supabase_paged-query_ts_1qjr31rmirnkp._.js.map

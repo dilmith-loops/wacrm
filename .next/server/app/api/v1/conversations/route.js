@@ -1,0 +1,13 @@
+var R=require("../../../../chunks/[turbopack]_runtime.js")("server/app/api/v1/conversations/route.js")
+R.c("server/chunks/src_lib_inbox_conversations_ts_1dpm_4mlcz4-t._.js")
+R.c("server/chunks/[root-of-the-server]__1zmprvzr4k00j._.js")
+R.c("server/chunks/src_lib_auth_api-context_ts_07liddpo7qiok._.js")
+R.c("server/chunks/src_lib_0hswx26o9hyzu._.js")
+R.c("server/chunks/_0njnbbw00zaxy._.js")
+R.c("server/chunks/[root-of-the-server]__1bfxjdu9yjovx._.js")
+R.c("server/chunks/_0o9dsmf2nq6s8._.js")
+R.c("server/chunks/node_modules_next_1zdbrneapig6o._.js")
+R.c("server/chunks/src_lib_rate-limit_ts_09dzyftcadggh._.js")
+R.c("server/chunks/_next-internal_server_app_api_v1_conversations_route_actions_1-axheb89bj8e.js")
+R.m(496477)
+module.exports=R.m(496477).exports

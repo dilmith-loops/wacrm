@@ -1,0 +1,3 @@
+module.exports=[943273,t=>{"use strict";var a=t.i(610886),d=t.i(690884),c=t.i(840241);async function e(t){if(!await (0,d._)(t.db,{accountId:t.accountId,contactId:t.contactId,tagId:t.tagId}))return{added:!1,dispatched:!1,reason:"duplicate"};let e=(0,c.r)(t.context);return e>=c.S?(console.warn("[automations] tag_added chain depth limit reached",{accountId:t.accountId,contactId:t.contactId,tagId:t.tagId,depth:e}),{added:!0,dispatched:!1,reason:"max_depth"}):(await (0,a.n)({accountId:t.accountId,triggerType:"tag_added",contactId:t.contactId,context:{...t.context,tag_id:t.tagId,vars:{...t.context?.vars??{},_tag_chain_depth:e+1}}}),{added:!0,dispatched:!0})}t.s(["f",0,e])}];
+
+//# sourceMappingURL=src_lib_contacts_tag-events_ts_006yomsps884e._.js.map

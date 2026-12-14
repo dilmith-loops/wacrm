@@ -1,0 +1,3 @@
+module.exports=[311012,184563,e=>{"use strict";var r=e.i(927872);async function t(e){await (0,r.f)({config:e,systemPrompt:"You are a connectivity check. Reply with the single word: OK.",messages:[{role:"user",content:"ping"}]})}e.s(["f",0,t],311012);var i=e.i(214205);e.s(["f",0,function(e,r,t){if(!e||e.provider!==r)return!1;if("openai_compatible"!==r)return!0;var n=e.base_url;try{return(0,i.h)(n??"")===(0,i.h)(t??"")}catch{return!1}}],184563)}];
+
+//# sourceMappingURL=src_lib_ai_validate_ts_1_f7580a1gugm._.js.map

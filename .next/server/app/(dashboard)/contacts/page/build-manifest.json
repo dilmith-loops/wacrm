@@ -1,0 +1,22 @@
+{
+  "devFiles": [],
+  "ampDevFiles": [],
+  "polyfillFiles": [
+    "static/chunks/0cz1d0mv5g_q7.js"
+  ],
+  "lowPriorityFiles": [],
+  "rootMainFiles": [
+    "static/chunks/27rh-60tkjy0k.js",
+    "static/chunks/17fms_jsrb1ne.js",
+    "static/chunks/2vks9de_nlq63.js",
+    "static/chunks/0v6hbqo9rodhc.js",
+    "static/chunks/turbopack-0lx_uqf9lntfb.js"
+  ],
+  "pages": {},
+  "ampFirstPages": [],
+  "rootMainFilesTree": {},
+  "pagesChunkGroupBootstrapParams": {
+    "/(dashboard)/contacts/page": {"otherChunks":["static/chunks/27rh-60tkjy0k.js","static/chunks/17fms_jsrb1ne.js","static/chunks/2vks9de_nlq63.js","static/chunks/0v6hbqo9rodhc.js"],"runtimeModuleIds":[494553]}
+  },
+  "chunkLoadingGlobal": "TURBOPACK"
+}
