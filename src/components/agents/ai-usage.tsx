@@ -24,6 +24,7 @@ import { Skeleton } from '@/components/dashboard/skeleton';
 import { BarChart } from '@/components/tremor/bar-chart';
 import { formatCompactNumber } from '@/lib/currency';
 import { parseISO } from 'date-fns';
+import { withBasePath } from '@/lib/base-path';
 
 interface UsageResponse {
   window_days: number;
@@ -72,7 +73,7 @@ export function AiUsageCard() {
         days: String(windowDays),
         tz: Intl.DateTimeFormat().resolvedOptions().timeZone,
       });
-      const res = await fetch(`/api/ai/usage?${params}`, {
+      const res = await fetch(withBasePath(`/api/ai/usage?${params}`), {
         cache: 'no-store',
       });
       const json = await res.json().catch(() => null);

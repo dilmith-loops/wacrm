@@ -28,6 +28,7 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
+import { withBasePath } from '@/lib/base-path';
 import { Label } from '@/components/ui/label';
 import {
   Select,
@@ -105,7 +106,7 @@ export function InviteMemberDialog({
     }
     setSubmitting(true);
     try {
-      const res = await fetch('/api/account/invitations', {
+      const res = await fetch(withBasePath('/api/account/invitations'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

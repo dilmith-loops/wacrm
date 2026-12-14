@@ -18,6 +18,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import type { DashboardOverview } from '@/lib/dashboard/overview'
 import { derivePresence, type PresenceStatus } from '@/lib/presence'
 import { cn } from '@/lib/utils'
+import { withBasePath } from '@/lib/base-path'
 import { initialsOf } from './initials'
 import { Skeleton } from './skeleton'
 import { useFormatDuration } from './use-format-duration'
@@ -69,7 +70,7 @@ export function TeamCard({ data, now }: { data: DashboardOverview | null; now: n
                     <TableCell>
                       <div className="flex min-w-0 items-center gap-2">
                         <Avatar size="sm">
-                          {m.avatarUrl ? <AvatarImage src={m.avatarUrl} alt="" /> : null}
+                          {m.avatarUrl ? <AvatarImage src={withBasePath(m.avatarUrl)} alt="" /> : null}
                           <AvatarFallback className="text-[10px]">{initialsOf(name)}</AvatarFallback>
                           <AvatarBadge className={PRESENCE_CLASS[presence]} />
                         </Avatar>

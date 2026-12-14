@@ -17,6 +17,7 @@ import { toast } from "sonner";
 import { useLocale, useTranslations } from "next-intl";
 import { getDateLocale } from "@/i18n/date-locale";
 import { cn } from "@/lib/utils";
+import { withBasePath } from "@/lib/base-path";
 import {
   Dialog,
   DialogContent,
@@ -179,7 +180,7 @@ export function MediaLightbox({
           ) : (
             <video
               // Plain URL, never a blob — the player should stream.
-              src={item.url}
+              src={withBasePath(item.url)}
               controls
               preload="metadata"
               className={cn(MEDIA_MAX_HEIGHT, "max-w-full rounded-lg")}

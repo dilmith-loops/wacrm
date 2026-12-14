@@ -18,6 +18,7 @@ import { contactHandle } from "@/lib/whatsapp/wa-identity";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { withBasePath } from "@/lib/base-path";
 import {
   Dialog,
   DialogContent,
@@ -277,7 +278,7 @@ function ContactOption({
       className="flex w-full items-center gap-3 rounded-md px-2 py-2 text-left transition-colors hover:bg-muted disabled:cursor-not-allowed disabled:opacity-60"
     >
       <Avatar>
-        {contact.avatar_url && <AvatarImage src={contact.avatar_url} alt="" />}
+        {contact.avatar_url && <AvatarImage src={withBasePath(contact.avatar_url)} alt="" />}
         <AvatarFallback>{displayName.charAt(0).toUpperCase()}</AvatarFallback>
       </Avatar>
       <div className="min-w-0 flex-1">

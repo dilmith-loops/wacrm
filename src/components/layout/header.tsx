@@ -17,6 +17,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { ModeToggle } from "@/components/layout/mode-toggle";
+import { withBasePath } from "@/lib/base-path";
 
 const pageTitles: Record<string, string> = {
   "/dashboard": "dashboard",
@@ -84,7 +85,7 @@ export function Header({ onOpenSidebar }: HeaderProps) {
           <Avatar className="size-8">
             {profile?.avatar_url ? (
               <AvatarImage
-                src={profile.avatar_url}
+                src={withBasePath(profile.avatar_url)}
                 alt={profile.full_name ?? t("defaultAvatar")}
               />
             ) : null}

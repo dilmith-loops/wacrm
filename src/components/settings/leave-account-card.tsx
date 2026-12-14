@@ -19,6 +19,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { useAuth } from '@/hooks/use-auth';
+import { withBasePath } from '@/lib/base-path';
 
 export function LeaveAccountCard({ memberCount }: { memberCount: number }) {
   const t = useTranslations('Settings.members');
@@ -35,7 +36,7 @@ export function LeaveAccountCard({ memberCount }: { memberCount: number }) {
   async function handleLeave() {
     setLeaving(true);
     try {
-      const res = await fetch('/api/account/leave', { method: 'POST' });
+      const res = await fetch(withBasePath('/api/account/leave'), { method: 'POST' });
       if (!res.ok) {
         const payload = await res.json().catch(() => ({}));
         toast.error(payload.error || t('leaveFailed'));

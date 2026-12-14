@@ -5,6 +5,7 @@ import { createClient } from "@/lib/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
 import { canSendMessages } from "@/lib/auth/roles";
 import { cn } from "@/lib/utils";
+import { withBasePath } from "@/lib/base-path";
 import type { Contact, Deal, ContactNote, Tag } from "@/types";
 import {
   Phone,
@@ -181,7 +182,7 @@ export function ContactSidebar({ contact }: ContactSidebarProps) {
             <div className="flex h-16 w-16 items-center justify-center rounded-full bg-muted text-lg font-semibold text-foreground">
               {contact.avatar_url ? (
                 <img
-                  src={contact.avatar_url}
+                  src={withBasePath(contact.avatar_url)}
                   alt={displayName}
                   className="h-16 w-16 rounded-full object-cover"
                 />

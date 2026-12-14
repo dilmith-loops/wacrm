@@ -24,6 +24,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Switch } from '@/components/ui/switch';
 import { SettingsPanelHead } from './settings-panel-head';
+import { withBasePath } from '@/lib/base-path';
 import {
   Accordion,
   AccordionItem,
@@ -137,7 +138,7 @@ export function WhatsAppConfig() {
 
   const webhookUrl =
     typeof window !== 'undefined'
-      ? `${window.location.origin}/api/whatsapp/webhook`
+      ? `${window.location.origin}${withBasePath('/api/whatsapp/webhook')}`
       : '';
 
   const fetchConfig = useCallback(async (acctId: string) => {
@@ -191,7 +192,7 @@ export function WhatsAppConfig() {
       // Then verify health via the API (decrypts token + pings Meta)
       if (data) {
         try {
-          const res = await fetch('/api/whatsapp/config', { method: 'GET' });
+          const res = await fetch(withBasePath('/api/whatsapp/config'), { method: 'GET' });
           const payload = await res.json();
 
           if (payload.connected) {
@@ -320,7 +321,7 @@ export function WhatsAppConfig() {
         return;
       }
 
-      const res = await fetch('/api/whatsapp/config', {
+      const res = await fetch(withBasePath('/api/whatsapp/config'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
@@ -391,7 +392,7 @@ export function WhatsAppConfig() {
   async function handleTestConnection() {
     try {
       setTesting(true);
-      const res = await fetch('/api/whatsapp/config', { method: 'GET' });
+      const res = await fetch(withBasePath('/api/whatsapp/config'), { method: 'GET' });
       const payload = await res.json();
 
       if (payload.connected) {
@@ -426,7 +427,7 @@ export function WhatsAppConfig() {
     setVerifyingRegistration(true);
     setRegistrationProbe(null);
     try {
-      const res = await fetch('/api/whatsapp/config/verify-registration', {
+      const res = await fetch(withBasePath('/api/whatsapp/config/verify-registration'), {
         method: 'GET',
       });
       const data = (await res.json()) as RegistrationProbe;
@@ -455,7 +456,7 @@ export function WhatsAppConfig() {
 
     try {
       setResetting(true);
-      const res = await fetch('/api/whatsapp/config', { method: 'DELETE' });
+      const res = await fetch(withBasePath('/api/whatsapp/config'), { method: 'DELETE' });
       const data = await res.json();
 
       if (!res.ok) {

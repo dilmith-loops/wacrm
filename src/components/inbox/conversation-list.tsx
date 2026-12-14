@@ -9,6 +9,7 @@ import {
 } from "@/lib/inbox/conversations";
 import { applyInboxFilter, type InboxFilter } from "@/lib/inbox/inbox-filters";
 import { cn } from "@/lib/utils";
+import { withBasePath } from "@/lib/base-path";
 import type { Conversation, ConversationStatus, Tag } from "@/types";
 import { Search, ChevronDown, X, SquarePen } from "lucide-react";
 import { formatDistanceToNow } from "date-fns";
@@ -490,7 +491,7 @@ function ConversationItem({
       <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-muted text-sm font-medium text-foreground">
         {contact?.avatar_url ? (
           <img
-            src={contact.avatar_url}
+            src={withBasePath(contact.avatar_url)}
             alt={displayName}
             className="h-10 w-10 rounded-full object-cover"
           />

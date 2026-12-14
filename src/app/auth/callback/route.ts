@@ -37,6 +37,7 @@ import {
   relativeRedirect,
   safeNextPath,
 } from '@/lib/auth/callback';
+import { withBasePath } from '@/lib/base-path';
 
 // Session exchange is per-request by definition; never prerender.
 export const dynamic = 'force-dynamic';
@@ -47,12 +48,12 @@ export async function GET(request: Request) {
 
   const upstreamError = parseSupabaseError(searchParams);
   if (upstreamError) {
-    return relativeRedirect(loginFailurePath(upstreamError));
+    return relativeRedirect(withBasePath(loginFailurePath(upstreamError)));
   }
 
   const link = parseEmailLink(searchParams);
   if (!link) {
-    return relativeRedirect(loginFailurePath('link_invalid'));
+    return relativeRedirect(withBasePath(loginFailurePath('link_invalid')));
   }
 
   const supabase = await createClient();
@@ -73,8 +74,8 @@ export async function GET(request: Request) {
       kind: link.kind,
       message: error.message,
     });
-    return relativeRedirect(loginFailurePath('link_invalid'));
+    return relativeRedirect(withBasePath(loginFailurePath('link_invalid')));
   }
 
-  return relativeRedirect(next);
+  return relativeRedirect(withBasePath(next));
 }

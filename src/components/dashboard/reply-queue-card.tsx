@@ -21,6 +21,7 @@ import {
   type DashboardOverview,
 } from '@/lib/dashboard/overview'
 import { cn } from '@/lib/utils'
+import { withBasePath } from '@/lib/base-path'
 import { EmptyState } from './empty-state'
 import { initialsOf } from './initials'
 import { Skeleton } from './skeleton'
@@ -73,7 +74,7 @@ export function ReplyQueueCard({ data, now }: { data: DashboardOverview | null; 
                     className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 rounded-lg px-2 py-2 hover:bg-muted/50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                   >
                     <Avatar>
-                      {q.avatarUrl ? <AvatarImage src={q.avatarUrl} alt="" /> : null}
+                      {q.avatarUrl ? <AvatarImage src={withBasePath(q.avatarUrl)} alt="" /> : null}
                       <AvatarFallback className="text-xs">{initialsOf(name)}</AvatarFallback>
                     </Avatar>
                     <div className="min-w-0">

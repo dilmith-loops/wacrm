@@ -1,5 +1,6 @@
 import type { MessageTemplate } from "@/types";
 import type { TemplateSendValues } from "@/components/inbox/template-picker";
+import { withBasePath } from "@/lib/base-path";
 
 export function contactTemplateSendBody(
   contactId: string,
@@ -30,7 +31,7 @@ export async function sendContactTemplate(
   values: TemplateSendValues,
   fetchImpl: typeof fetch = fetch,
 ): Promise<ContactTemplateSendResult> {
-  const res = await fetchImpl("/api/whatsapp/send", {
+  const res = await fetchImpl(withBasePath("/api/whatsapp/send"), {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(contactTemplateSendBody(contactId, template, values)),

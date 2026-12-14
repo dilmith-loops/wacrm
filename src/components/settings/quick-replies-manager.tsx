@@ -25,6 +25,7 @@ import {
   type InteractiveMessagePayload,
 } from "@/lib/whatsapp/interactive";
 import type { QuickReply, QuickReplyKind } from "@/types";
+import { withBasePath } from "@/lib/base-path";
 
 interface DraftState {
   id?: string;
@@ -53,7 +54,7 @@ export function QuickRepliesManager() {
   const load = useCallback(async () => {
     setLoading(true);
     try {
-      const res = await fetch("/api/quick-replies", { cache: "no-store" });
+      const res = await fetch(withBasePath("/api/quick-replies"), { cache: "no-store" });
       const data = await res.json().catch(() => ({}));
       if (res.ok) setItems((data.quick_replies as QuickReply[]) ?? []);
     } finally {
@@ -90,7 +91,7 @@ export function QuickRepliesManager() {
     setSaving(true);
     try {
       const res = await fetch(
-        draft.id ? `/api/quick-replies/${draft.id}` : "/api/quick-replies",
+        withBasePath(draft.id ? `/api/quick-replies/${draft.id}` : "/api/quick-replies"),
         {
           method: draft.id ? "PATCH" : "POST",
           headers: { "Content-Type": "application/json" },
@@ -115,7 +116,7 @@ export function QuickRepliesManager() {
   const remove = useCallback(
     async (id: string) => {
       if (!window.confirm(t("deleteConfirm"))) return;
-      const res = await fetch(`/api/quick-replies/${id}`, { method: "DELETE" });
+      const res = await fetch(withBasePath(`/api/quick-replies/${id}`), { method: "DELETE" });
       if (!res.ok) {
         toast.error(t("deleteError"));
         return;

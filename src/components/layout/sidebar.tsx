@@ -27,6 +27,7 @@ import {
   Zap,
 } from "lucide-react";
 import type { AccountRole } from "@/lib/auth/roles";
+import { withBasePath } from "@/lib/base-path";
 
 // Per-role chip metadata used in the sidebar's account strip + the
 // Members tab roster. Keeping this near both consumers in a single
@@ -335,7 +336,7 @@ export function Sidebar({ open = false, onClose }: SidebarProps) {
               <Avatar className="size-8 shrink-0">
                 {profile?.avatar_url ? (
                   <AvatarImage
-                    src={profile.avatar_url}
+                    src={withBasePath(profile.avatar_url)}
                     alt={profile.full_name ?? t("defaultAvatar")}
                   />
                 ) : null}

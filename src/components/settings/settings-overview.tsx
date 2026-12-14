@@ -11,6 +11,7 @@ import { CURRENCIES } from '@/lib/currency';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Card } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
+import { withBasePath } from '@/lib/base-path';
 
 import { SECTION_META, type SettingsSection } from './settings-sections';
 import { SettingsChip, StatusDot } from './settings-chip';
@@ -63,9 +64,9 @@ export function SettingsOverview({
       setCountsLoading(true);
       const [membersRes, invitesRes, templatesTotal, templatesPending, tagsRes, fieldsRes] =
         await Promise.allSettled([
-          fetch('/api/account/members', { cache: 'no-store' }).then((r) => r.json()),
+          fetch(withBasePath('/api/account/members'), { cache: 'no-store' }).then((r) => r.json()),
           canManageMembers
-            ? fetch('/api/account/invitations', { cache: 'no-store' }).then((r) =>
+            ? fetch(withBasePath('/api/account/invitations'), { cache: 'no-store' }).then((r) =>
                 r.json(),
               )
             : Promise.resolve(null),
@@ -125,7 +126,7 @@ export function SettingsOverview({
           .select('phone_number_id')
           .eq('account_id', acctId)
           .maybeSingle(),
-        fetch('/api/whatsapp/config', { cache: 'no-store' }).then((r) => r.json()),
+        fetch(withBasePath('/api/whatsapp/config'), { cache: 'no-store' }).then((r) => r.json()),
       ]);
       if (cancelled) return;
       setWhatsapp({
@@ -223,7 +224,7 @@ export function SettingsOverview({
       <Card className="flex-row items-center gap-4 px-5 py-5">
         <Avatar size="lg" className="size-14">
           {profile?.avatar_url ? (
-            <AvatarImage src={profile.avatar_url} alt={displayName} />
+            <AvatarImage src={withBasePath(profile.avatar_url)} alt={displayName} />
           ) : null}
           <AvatarFallback className="bg-primary/10 text-xl text-primary">
             {initial}

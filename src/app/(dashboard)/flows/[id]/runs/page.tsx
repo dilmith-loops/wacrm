@@ -23,6 +23,7 @@ import { getDateLocale } from "@/i18n/date-locale";
 
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
+import { withBasePath } from "@/lib/base-path";
 
 /**
  * Run history viewer.
@@ -114,7 +115,7 @@ export default function FlowRunsPage() {
     let cancelled = false;
     (async () => {
       try {
-        const res = await fetch(`/api/flows/${params.id}/runs`);
+        const res = await fetch(withBasePath(`/api/flows/${params.id}/runs`));
         if (res.status === 404) {
           if (!cancelled) setNotFound(true);
           return;

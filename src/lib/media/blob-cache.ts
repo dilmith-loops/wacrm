@@ -21,6 +21,8 @@
  * object URL keeps its blob's data alive by itself.
  */
 
+import { stripBasePath, withBasePath } from "@/lib/base-path";
+
 /** Prefix of the auth-gated proxy — these need a credentialed fetch. */
 const PROXY_PREFIX = "/api/whatsapp/media/";
 
@@ -61,7 +63,7 @@ export class MediaResponseError extends Error {
 
 /** True for inbound media that has to be pulled through our proxy. */
 export function isProxiedMediaUrl(url: string): boolean {
-  return url.startsWith(PROXY_PREFIX);
+  return stripBasePath(url).startsWith(PROXY_PREFIX);
 }
 
 function remember(url: string, blob: Blob): void {
@@ -88,8 +90,9 @@ export async function loadMediaBlob(
   url: string,
   fetchImpl: MediaFetch = defaultFetch,
 ): Promise<Blob> {
+  const resolvedUrl = withBasePath(url);
   if (!isProxiedMediaUrl(url)) {
-    const res = await fetchImpl(url);
+    const res = await fetchImpl(resolvedUrl);
     if (!res.ok) throw new MediaResponseError(res.status);
     return res.blob();
   }
@@ -106,7 +109,7 @@ export async function loadMediaBlob(
   if (pending) return pending;
 
   const load = (async () => {
-    const res = await fetchImpl(url);
+    const res = await fetchImpl(resolvedUrl);
     if (!res.ok) throw new MediaResponseError(res.status);
     const blob = await res.blob();
     remember(url, blob);

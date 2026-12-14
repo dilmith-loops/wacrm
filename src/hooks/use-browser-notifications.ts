@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { createClient } from "@/lib/supabase/client";
 import type { Message } from "@/types";
+import { stripBasePath, withBasePath } from "@/lib/base-path";
 import {
   DEFAULT_NOTIFICATION_LABELS,
   buildNotificationContent,
@@ -105,7 +106,7 @@ export function useBrowserNotifications(): void {
           // One alert per conversation: a second message from the same
           // customer replaces the first instead of stacking.
           tag: msg.conversation_id,
-          icon: "/icon",
+          icon: withBasePath("/icon"),
         });
         notification.onclick = () => {
           window.focus();
@@ -132,7 +133,7 @@ export function useBrowserNotifications(): void {
           const shouldNotify = shouldNotifyForMessage(msg, {
             documentVisible: document.visibilityState === "visible",
             viewingConversationId: viewedConversationFromLocation(
-              window.location.pathname,
+              stripBasePath(window.location.pathname),
               window.location.search,
             ),
             seen: seenRef.current,

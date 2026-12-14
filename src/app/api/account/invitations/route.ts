@@ -33,6 +33,7 @@ import {
   RATE_LIMITS,
 } from "@/lib/rate-limit";
 import { getT } from "@/lib/i18n/translate";
+import { BASE_PATH } from "@/lib/base-path";
 
 const t = getT("Api");
 
@@ -94,9 +95,15 @@ function isHostAllowed(
   return allowList.includes(hostname.toLowerCase());
 }
 
+function appendBasePath(baseUrl: string): string {
+  const trimmed = baseUrl.replace(/\/+$/, "");
+  if (!BASE_PATH || trimmed.endsWith(BASE_PATH)) return trimmed;
+  return `${trimmed}${BASE_PATH}`;
+}
+
 function getBaseUrl(request: Request): string {
   const explicit = process.env.NEXT_PUBLIC_SITE_URL?.trim();
-  if (explicit) return explicit.replace(/\/+$/, "");
+  if (explicit) return appendBasePath(explicit);
 
   const allowList = parseAllowedHosts();
   const forwardedHost = request.headers
@@ -108,7 +115,7 @@ function getBaseUrl(request: Request): string {
     ?.split(",")[0]
     ?.trim();
   if (forwardedHost && isHostAllowed(forwardedHost, allowList)) {
-    return `${forwardedProto || "https"}://${forwardedHost}`;
+    return appendBasePath(`${forwardedProto || "https"}://${forwardedHost}`);
   }
 
   const host = request.headers.get("host")?.trim();
@@ -116,7 +123,7 @@ function getBaseUrl(request: Request): string {
     // The protocol on `request.url` is whatever the framework saw —
     // reliable for bare deployments where no proxy is rewriting it.
     const reqProto = new URL(request.url).protocol.replace(":", "");
-    return `${reqProto}://${host}`;
+    return appendBasePath(`${reqProto}://${host}`);
   }
 
   // We fall through here when EITHER no Host header was present at
