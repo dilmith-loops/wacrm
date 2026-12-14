@@ -1,0 +1,48 @@
+name: Build cPanel branch
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-cpanel:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build Next.js for cPanel subpath
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
+          SKIP_BUILD_TYPECHECK: "1"
+          NEXT_PUBLIC_SUPABASE_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+          NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL }}
+          NEXT_PUBLIC_BASE_PATH: ${{ vars.NEXT_PUBLIC_BASE_PATH }}
+          NEXT_PUBLIC_APP_LOCALE: ${{ vars.NEXT_PUBLIC_APP_LOCALE || 'en' }}
+        run: npm run build
+
+      - name: Publish prebuilt bundle to cpanel branch
+        run: |
+          test -f .next/BUILD_ID
+          rm -rf .next/cache .next/standalone
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan cpanel
+          git add -A
+          git add -f .next
+          git commit -m "Prebuilt cPanel bundle (${GITHUB_SHA::7})"
+          git push -f origin cpanel
