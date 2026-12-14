@@ -2237,6 +2237,7 @@
       "autoReplyDesc": "O bot responde automaticamente a novas mensagens recebidas (apenas quando nenhum fluxo as trata e nenhum agente está atribuído). Transfere para um humano quando não consegue ajudar.",
       "maxAutoReplies": "Máximo de respostas automáticas por conversa",
       "maxAutoRepliesDesc": "Após esta quantidade de respostas do bot em uma mesma conversa, o bot fica em silêncio.",
+      "maxAutoRepliesUnlimited": "Ilimitado",
       "handoffTo": "Transferir para",
       "handoffToDesc": "Quando o bot não consegue ajudar — ou atinge o limite de respostas — ele pausa e encaminha a conversa para aqui, com uma breve nota do que aconteceu.",
       "handoffQueue": "Fila sem atribuição (qualquer agente pode assumir)",

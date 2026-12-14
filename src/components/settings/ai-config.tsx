@@ -476,20 +476,34 @@ export function AiConfig() {
                   {t('maxAutoRepliesDesc')}
                 </p>
               </div>
-              <Input
-                id="ai-max"
-                type="number"
-                min={1}
-                max={20}
-                value={maxPerConversation}
-                onChange={(e) =>
-                  setMaxPerConversation(
-                    Math.min(20, Math.max(1, Number(e.target.value) || 1)),
-                  )
-                }
-                disabled={disabled || !autoReplyEnabled}
-                className="w-20"
-              />
+              <div className="flex items-center gap-3">
+                <label className="flex items-center gap-2 text-xs text-muted-foreground">
+                  <Switch
+                    checked={maxPerConversation === 0}
+                    onCheckedChange={(unlimited) =>
+                      setMaxPerConversation(unlimited ? 0 : 3)
+                    }
+                    disabled={disabled || !autoReplyEnabled}
+                  />
+                  <span>{t('maxAutoRepliesUnlimited')}</span>
+                </label>
+                {maxPerConversation > 0 && (
+                  <Input
+                    id="ai-max"
+                    type="number"
+                    min={1}
+                    value={maxPerConversation}
+                    onChange={(e) => {
+                      const next = Number(e.target.value);
+                      setMaxPerConversation(
+                        Number.isFinite(next) ? Math.max(1, Math.floor(next)) : 1,
+                      );
+                    }}
+                    disabled={disabled || !autoReplyEnabled}
+                    className="w-20"
+                  />
+                )}
+              </div>
             </div>
 
             <div className="space-y-2">
